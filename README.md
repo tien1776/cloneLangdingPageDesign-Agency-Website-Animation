@@ -1,16 +1,53 @@
-# React + Vite
+﻿# Dipa Inhouse Landing Page (Clone)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Dự án clone giao diện landing page theo bản thiết kế Dribbble “Dipa Inhouse – Design Agency Website & Animation”, xây dựng bằng React + Vite + Tailwind CSS.
 
-Currently, two official plugins are available:
+Điểm nhấn hero: chữ “D” kính 3D được dựng và render bằng Blender (Cycles), xuất PNG nền trong suốt và đưa vào trang.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Công nghệ
 
-## React Compiler
+- React 19 + Vite
+- Tailwind CSS v4 (@tailwindcss/vite)
+- Blender 5.x (script Python headless) cho asset glass-d
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Chạy dự án
 
-## Expanding the Oxlint configuration
+Cài dependency:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+`ash
+npm install
+`
+
+Chạy dev server (khuyến nghị dùng lệnh này trên Windows vì tên thư mục có ký tự &):
+
+`ash
+node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173
+`
+
+Build production:
+
+`ash
+node ./node_modules/vite/bin/vite.js build
+`
+
+## Render lại chữ D bằng Blender
+
+Script: lender/glass_d.py  
+Output: src/assets/glass-d.png (và có thể lưu lender/glass_d.blend)
+
+Ví dụ chạy (Blender cài sẵn trên máy):
+
+`powershell
+="320"
+="1"
+="1"
+="glass_d_final.png"
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --python "blender/glass_d.py"
+`
+
+## Cấu trúc chính
+
+- src/components/ — các section của landing page (Hero, Services, Work, Contact, ...)
+- src/assets/glass-d.png — ảnh chữ D kính render từ Blender
+- lender/glass_d.py — script dựng scene/render Blender
+- lender/glass_d.blend — file scene Blender
